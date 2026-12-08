@@ -1,6 +1,6 @@
 {
-  "name": "Nexus Console",
-  "short_name": "Nexus",
+  "name": "Jambu Core Console",
+  "short_name": "Jambu Core",
   "start_url": "/",
   "icons": [
     {

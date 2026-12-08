@@ -86,7 +86,7 @@ func isAuthorized(r *http.Request) bool {
 func naoAutorizado(w http.ResponseWriter) {
 	jsonResponse(w, map[string]interface{}{
 		"ok":    false,
-		"error": "Acesso não autorizado. Faça login com a Chave Mestra do Nexus para acessar este recurso.",
+		"error": "Acesso não autorizado. Faça login com a Chave Mestra do Jambu Core para acessar este recurso.",
 		"code":  "UNAUTHORIZED",
 	}, http.StatusUnauthorized)
 }
@@ -158,8 +158,8 @@ func main() {
 		log.Printf("⚠️ [NEXUS AUTH] CONSOLE_NO_AUTH=true: console SEM autenticação. Use apenas em localhost.")
 	}
 
-	log.Printf("🌌 [NEXUS CONSOLE] Inicializando servidor web em Go...")
-	log.Printf("📂 [NEXUS DIR] Diretório de governança: %s", nexusDir)
+	log.Printf("🌌 [JAMBU CORE CONSOLE] Inicializando servidor web em Go...")
+	log.Printf("📂 [JAMBU CORE DIR] Diretório de governança: %s", nexusDir)
 
 	mux := http.NewServeMux()
 
@@ -1106,7 +1106,7 @@ func main() {
 		IdleTimeout:       120 * time.Second,
 	}
 
-	log.Printf("🚀 [NEXUS CONSOLE] Ouvindo em http://0.0.0.0:%s", port)
+	log.Printf("🚀 [JAMBU CORE CONSOLE] Ouvindo em http://0.0.0.0:%s", port)
 	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("Erro no servidor HTTP: %v", err)
 	}

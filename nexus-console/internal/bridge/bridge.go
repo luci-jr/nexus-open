@@ -78,17 +78,50 @@ func cleanPhoneNumber(raw string) string {
 	return nonDigitsRegex.ReplaceAllString(cleaned, "")
 }
 
+// loadDotEnv lê pares KEY=VALUE de um arquivo .env sem falhar se o arquivo não existir.
+func loadDotEnv(envPath string) map[string]string {
+	values := make(map[string]string)
+	raw, err := os.ReadFile(envPath)
+	if err != nil {
+		return values
+	}
+	for _, line := range strings.Split(string(raw), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		parts := strings.SplitN(line, "=", 2)
+		if len(parts) != 2 {
+			continue
+		}
+		k := strings.TrimSpace(parts[0])
+		v := strings.Trim(strings.TrimSpace(parts[1]), `"'`)
+		if k != "" {
+			values[k] = v
+		}
+	}
+	return values
+}
+
+func getEnvOrDotEnv(key string, dotEnv map[string]string) string {
+	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
+		return v
+	}
+	return strings.TrimSpace(dotEnv[key])
+}
+
 // NewBridge inicializa o módulo de ponte
 func NewBridge(nexusDir string) *Bridge {
 	allowed := make(map[string]bool)
+	dotEnv := loadDotEnv(filepath.Join(nexusDir, ".env"))
 
-	// Números autorizados vêm só do ambiente: nenhum telefone fica no código.
+	// Números autorizados vêm só do ambiente ou do .env: nenhum telefone fica no código.
 	// NEXUS_OWNER_WHATSAPP é o dono (destino padrão das respostas).
-	owner := cleanPhoneNumber(strings.TrimSpace(os.Getenv("NEXUS_OWNER_WHATSAPP")))
+	owner := cleanPhoneNumber(getEnvOrDotEnv("NEXUS_OWNER_WHATSAPP", dotEnv))
 	if owner != "" {
 		allowed[owner] = true
 	}
-	if envNums := os.Getenv("AUTHORIZED_WHATSAPP_NUMBERS"); envNums != "" {
+	if envNums := getEnvOrDotEnv("AUTHORIZED_WHATSAPP_NUMBERS", dotEnv); envNums != "" {
 		for _, num := range strings.Split(envNums, ",") {
 			cleaned := cleanPhoneNumber(strings.TrimSpace(num))
 			if cleaned != "" {
@@ -101,19 +134,19 @@ func NewBridge(nexusDir string) *Bridge {
 	_ = os.MkdirAll(sessionsDir, 0755)
 	sessionsPath := filepath.Join(sessionsDir, "whatsapp_sessions.json")
 
-	evoURL := os.Getenv("EVOLUTION_URL")
+	evoURL := getEnvOrDotEnv("EVOLUTION_URL", dotEnv)
 	if evoURL == "" {
 		evoURL = "http://evolution_go:4000"
 	}
 	// Sem EVOLUTION_TOKEN o envio real fica desativado: nenhuma chave de API
 	// tem valor padrão no código.
-	evoToken := os.Getenv("EVOLUTION_TOKEN")
+	evoToken := getEnvOrDotEnv("EVOLUTION_TOKEN", dotEnv)
 
 	b := &Bridge{
 		nexusDir:       nexusDir,
 		allowedNumbers: allowed,
 		ownerNumber:    owner,
-		authToken:      os.Getenv("BRIDGE_AUTH_TOKEN"),
+		authToken:      getEnvOrDotEnv("BRIDGE_AUTH_TOKEN", dotEnv),
 		defaultEngine:  "agy",
 		sessionsFile:   sessionsPath,
 		sessions:       make(map[string]*Session),
@@ -121,7 +154,7 @@ func NewBridge(nexusDir string) *Bridge {
 		evolutionToken: evoToken,
 	}
 
-	if envEngine := os.Getenv("BRIDGE_DEFAULT_ENGINE"); envEngine != "" {
+	if envEngine := getEnvOrDotEnv("BRIDGE_DEFAULT_ENGINE", dotEnv); envEngine != "" {
 		b.defaultEngine = envEngine
 	}
 

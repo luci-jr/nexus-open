@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
-  <!-- Favicons Oficiais do Reator Nexus -->
+  <!-- Favicons Oficiais do Jambu Core -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -9,7 +9,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus Web Console — Governança & Squad</title>
+  <title>Jambu Core Web Console — Governança & Squad</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -69,7 +69,7 @@
       }
     }
   </script>
-  <!-- 🎨 Folha de Estilos Modular do Nexus Console -->
+  <!-- 🎨 Folha de Estilos Modular do Jambu Core Console -->
   <link rel="stylesheet" href="css/style.css?v=2.2.25">
 </head>
 <body class="min-h-screen flex flex-col antialiased text-slate-800 dark:text-slate-100 selection:bg-brand-500 selection:text-white">
@@ -80,11 +80,11 @@
       <!-- Logotipo Clicável e Cabeçalho (Início do Console) -->
       <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group select-none transition-transform active:scale-95" title="Ir para o Início do Console">
         <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-brand-500/25 ring-2 ring-brand-500/30 group-hover:ring-brand-500 group-hover:shadow-brand-500/40 transition duration-200 shrink-0 bg-slate-900 flex items-center justify-center">
-          <img src="data:image/png;base64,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" alt="Nexus Logo" class="w-full h-full object-cover rounded-xl pixel-art" onerror="this.onerror=null; this.src='assets/logo_retro_option_d.png';">
+          <img src="assets/jambu_core_logo.jpg" alt="Jambu Core Logo" class="w-full h-full object-cover rounded-xl pixel-art">
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-sm sm:text-lg tracking-tight text-slate-900 dark:text-white group-hover:text-amber-500 transition truncate">NEXUS CONSOLE</h1>
+            <h1 class="font-bold text-sm sm:text-lg tracking-tight text-slate-900 dark:text-white group-hover:text-amber-500 transition truncate">JAMBU CORE CONSOLE</h1>
             <span id="nexus-console-version-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 inline-flex whitespace-nowrap">v2.2.36 Go</span>
           </div>
         </div>
@@ -129,7 +129,7 @@
   <div class="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2" id="nav-tabs-wrapper">
     
     <!-- BARRA DE MENU PRINCIPAL (Barra de Navegação Horizontal Contínua Full-Width) -->
-    <div class="menu-bar-container" role="menubar" aria-label="Menu Principal do Nexus">
+    <div class="menu-bar-container" role="menubar" aria-label="Menu Principal do Jambu Core">
       
       <!-- Seções do Menu Horizontal (Sem quebras de linha, sem amontoamento, rolagem suave se faltar espaço) -->
       <nav class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar py-0.5 flex-1 min-w-0" role="menu">
@@ -366,7 +366,7 @@
   </div>
 
   <!-- Contêiner Principal da Aplicação -->
-  <main class="w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+  <main class="w-full min-w-0 overflow-x-clip px-4 sm:px-6 lg:px-8 py-6 flex-1">
 
     <!-- CONTÊINER DAS ABAS PRINCIPAIS (3º QUADRO / PAINEL DE CONTEÚDO) -->
     <div id="tabs-container">
@@ -443,7 +443,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-[#E0684B] animate-pulse shrink-0"></span>
             <h3 class="font-bold text-xs sm:text-base text-slate-900 dark:text-[#FFFDF9] font-mono tracking-wide uppercase truncate">
-              CENTRAL DE SERVIÇOS DO NEXUS
+              CENTRAL DE SERVIÇOS DO JAMBU CORE
             </h3>
             <span class="text-slate-400 text-sm hidden sm:inline">•</span>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">12 Módulos Integrados</span>
@@ -1362,14 +1362,14 @@
       <section id="tab-tasks" class="hidden space-y-6">
         <!-- Barra de Busca Rápida & Controles do Kanban -->
         <div class="flex items-center justify-between gap-3 flex-wrap p-2.5 rounded-2xl bg-slate-200/80 dark:bg-slate-900/80 border border-slate-300/80 dark:border-slate-800 shadow-xs">
-          <div class="relative flex-1 min-w-[260px]">
+          <div class="relative w-full sm:w-auto sm:flex-1 min-w-0 sm:min-w-[260px]">
             <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400"></i>
-            <input type="text" id="kanban-search" autocomplete="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" name="kanban_filter_query_prevent_autofill" oninput="filterKanbanTasks()" placeholder="🔍 Filtrar tarefas por título, ID ou tag..." class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 font-medium" />
+            <input type="text" id="kanban-search" autocomplete="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" name="kanban_filter_query_prevent_autofill" oninput="filterKanbanTasks()" placeholder="Filtrar tarefas por título, ID ou tag..." class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-brand-500 font-medium" />
             <button id="btn-clear-kanban-search" onclick="clearKanbanSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-0.5 cursor-pointer" title="Limpar busca">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
             <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:inline" id="kanban-filter-status"></span>
 
             <!-- Dropdown de Projetos (Hover + Click) -->
@@ -1379,7 +1379,7 @@
                 <span id="label-active-project">Projetos: Geral</span>
                 <i data-lucide="chevron-down" class="w-3 h-3"></i>
               </button>
-              <div id="kanban-projects-menu" onmouseenter="cancelCloseProjectsMenu()" onmouseleave="scheduleCloseProjectsMenu()" class="hidden absolute right-0 mt-1.5 w-64 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl z-50 py-1.5 backdrop-blur-md">
+              <div id="kanban-projects-menu" onmouseenter="cancelCloseProjectsMenu()" onmouseleave="scheduleCloseProjectsMenu()" class="hidden absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-64 max-w-[calc(100vw-2.5rem)] rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl z-50 py-1.5 backdrop-blur-md">
                 <div class="px-3 py-1.5 text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider border-b border-slate-100 dark:border-slate-800/80 mb-1 flex items-center justify-between">
                   <span>Quadros por Projeto</span>
                   <span class="font-mono text-[9px] text-[#ff914d]" id="projects-menu-count"></span>
@@ -1403,7 +1403,7 @@
               <button onclick="toggleExportMenu(event)" id="btn-export-tasks" class="btn-action text-xs cursor-pointer flex items-center gap-1.5 transition-all font-semibold hover:border-brand-500/60" title="Exportar quadro todo (.csv, .json, .txt, .md)">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Exportar</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>
               </button>
-              <div id="export-tasks-menu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-50 py-1.5 backdrop-blur-md">
+              <div id="export-tasks-menu" class="hidden absolute right-0 mt-2 w-48 max-w-[calc(100vw-2.5rem)] rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-50 py-1.5 backdrop-blur-md">
                 <div class="px-3 py-1 text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider border-b border-slate-100 dark:border-slate-800/80 mb-1">Exportar Quadro</div>
                 <a href="/api/tasks/export?format=json" download class="flex items-center gap-2 px-3 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                   <i data-lucide="file-json" class="w-3.5 h-3.5 text-amber-500"></i> Formato .JSON
@@ -2362,7 +2362,7 @@
           </div>
           <div>
             <h3 class="font-pixel text-xs sm:text-sm text-[#4da3ff] tracking-wider uppercase">CONECTAR_USUARIO</h3>
-            <p class="font-pixel text-[8px] text-slate-400 mt-1">Acesse o sistema da Comunidade Tech · Nexus</p>
+            <p class="font-pixel text-[8px] text-slate-400 mt-1">Acesse o sistema da Comunidade Tech · Jambu Core</p>
           </div>
         </div>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
@@ -3021,7 +3021,7 @@
   <!-- Rodapé com Destaque Neon no Desenvolvedor e Hover Suave no Resto do Texto -->
   <footer id="nexus-footer" class="border-t border-slate-200/80 dark:border-slate-800/80 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400 font-mono cursor-default group">
     <div class="inline-block">
-      <span class="footer-subtle-hover transition-colors duration-200">Nexus Ecosystem &copy; 2026 — Desenvolvido por </span><a href="https://www.linkedin.com/in/lucivaldojr" target="_blank" rel="noopener noreferrer" class="neon-user-name" title="Ver Perfil do Desenvolvedor no LinkedIn">Lucivaldo Junior</a><span class="footer-subtle-hover transition-colors duration-200"> • Engenharia de Sistemas &amp; Observabilidade</span>
+      <span class="footer-subtle-hover transition-colors duration-200">Jambu Core &copy; 2026 — Desenvolvido por </span><a href="https://www.linkedin.com/in/lucivaldojr" target="_blank" rel="noopener noreferrer" class="neon-user-name" title="Ver Perfil do Desenvolvedor no LinkedIn">Lucivaldo Junior</a><span class="footer-subtle-hover transition-colors duration-200"> • Engenharia de Sistemas &amp; Observabilidade</span>
     </div>
   </footer>
 

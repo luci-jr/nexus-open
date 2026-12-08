@@ -1,4 +1,4 @@
-# Multi-stage build do Nexus Web Console (Go)
+# Multi-stage build do Jambu Core Web Console (Go)
 FROM golang:1.22-alpine AS builder
 
 WORKDIR /app

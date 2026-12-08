@@ -45,6 +45,10 @@
       mix-blend-mode: multiply;
     }
 
+    html {
+      overflow-x: clip;
+    }
+
     body {
       background-color: var(--bg-body);
       background-image: linear-gradient(to bottom, rgba(20, 18, 16, 0.88), rgba(20, 18, 16, 0.78)), url('../assets/bg_retro_cartoon.jpg?v=retro_lucivaldo_crop');
@@ -66,7 +70,11 @@
 
     /* Responsividade Mobile: no celular, background-attachment scroll evita zoom e travamento de rolagem */
     @media (max-width: 768px) {
-      body {
+      html {
+      overflow-x: clip;
+    }
+
+    body {
         background-attachment: scroll !important;
         background-position: center bottom !important;
       }

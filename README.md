@@ -2,19 +2,19 @@
 
 <div align="center">
 
-<img src="docs/assets/nexus_logo.png" alt="Nexus Logo" width="100" />
+<img src="docs/assets/jambu_core_logo.jpg" alt="Jambu Core Logo" width="140" />
 
-# Nexus Open
+# Jambu Core Open
 
 ### *A Versão Aberta da Plataforma de Engenharia, MCP Server e Squad de Especialistas em Go Nativo*
 
 [![Linux Ubuntu](https://img.shields.io/badge/OS-Linux%20Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![macOS & Windows](https://img.shields.io/badge/OS-macOS%20%7C%20Windows%20WSL2-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/luci-jr/nexus-open)
+[![macOS & Windows](https://img.shields.io/badge/OS-macOS%20%7C%20Windows%20WSL2-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/luci-jr/jambu-core-open)
 [![Go Version](https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
 [![License MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![MCP Spec](https://img.shields.io/badge/Protocol-MCP%20v3.1-8A2BE2?style=for-the-badge)](https://modelcontextprotocol.io/)
-[![Memory](https://img.shields.io/badge/RAM-%3C%2020MB-success?style=for-the-badge)](https://github.com/luci-jr/nexus-open)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](https://github.com/luci-jr/nexus-open/pulls)
+[![Memory](https://img.shields.io/badge/RAM-%3C%2020MB-success?style=for-the-badge)](https://github.com/luci-jr/jambu-core-open)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=for-the-badge)](https://github.com/luci-jr/jambu-core-open/pulls)
 
 </div>
 
@@ -26,7 +26,7 @@
 | :--- | :--- |
 | [🎯 Para Quem É Esta Plataforma](#publico-alvo) | Perfil do desenvolvedor, solopreneur e autodidata |
 | [🌱 1. A Dor, a Origem & o Propósito](#origem) | Da transição solo à criação do squad de agentes |
-| [🧭 2. O Que É o Nexus Open](#o-que-e) | Visão geral da plataforma aberta em Go puro |
+| [🧭 2. O Que É o Jambu Core Open](#o-que-e) | Visão geral da plataforma aberta em Go puro |
 | [🏛️ 3. Arquitetura do Sistema](#arquitetura) | Diagrama conceitual do terminal, MCP e consoles |
 | [📂 4. Estrutura de Diretórios](#estrutura) | Árvore modular e componentes portáteis |
 | [👥 5. O Squad de Especialistas](#squad) | 10 personas especializadas com domínios estritos |
@@ -42,7 +42,7 @@
 <a id="publico-alvo"></a>
 ## 🎯 Para Quem É Esta Plataforma?
 
-O **Nexus Open** foi forjado sob o princípio da **leveza e disciplina de engenharia em Go nativo**, atendendo especialmente:
+O **Jambu Core Open** foi forjado sob o princípio da **leveza e disciplina de engenharia em Go nativo**, atendendo especialmente:
 
 - 🚀 **Profissionais em Transição de Carreira & Autodidatas:** Desenvolvedores que encaram a solidão da bancada e sentem a falta de um dev sênior ou arquiteto experiente ao lado para revisar código, apontar causas-raiz e acelerar o aprendizado prático.
 - ☕ **Engenheiros de Software Solo & Solopreneurs:** Quem precisa gerenciar todas as pontas do produto sozinho — do backend concorrente e banco de dados até esteiras de testes, infraestrutura e segurança — sem sobrecarga de ferramentas pesadas.
@@ -87,16 +87,16 @@ Dentro do seu ecossistema pessoal privado (**Nexus**), o autor construiu a **Luc
 **Por que abrir esse projeto para a comunidade?**  
 Porque ninguém deveria ter que travar nos estudos ou desistir de construir software de nível corporativo por falta de um desenvolvedor sênior experiente por perto.
 
-Esta versão open source sob licença MIT (**Nexus Open**) foi forjada com o propósito explícito de compartilhar essa mesma infraestrutura de agentes e servidor MCP com a comunidade técnica — para que qualquer estudante, profissional em transição ou desenvolvedor solo possa ter, no seu próprio terminal, um squad sênior acelerando sua evolução diária.
+Esta versão open source sob licença MIT (**Jambu Core Open**) foi forjada com o propósito explícito de compartilhar essa mesma infraestrutura de agentes e servidor MCP com a comunidade técnica — para que qualquer estudante, profissional em transição ou desenvolvedor solo possa ter, no seu próprio terminal, um squad sênior acelerando sua evolução diária.
 
 <p align="right"><a href="#readme-top">▲ Voltar ao topo</a></p>
 
 ---
 
 <a id="o-que-e"></a>
-## 🧭 2. O Que É o Nexus Open?
+## 🧭 2. O Que É o Jambu Core Open?
 
-O **Nexus Open** é a distribuição aberta e comunitária da plataforma de engenharia de software desenvolvida por **Lucivaldo Junior**. Ele foi projetado para desenvolvedores, tech leads e solopreneurs que utilizam Modelos de Linguagem (LLMs) como **Anthropic Claude Code**, **Google Antigravity CLI**, **Cursor IDE**, **VS Code** e **Gemini**.
+O **Jambu Core Open** é a distribuição aberta e comunitária da plataforma de engenharia de software desenvolvida por **Lucivaldo Junior**. Ele foi projetado para desenvolvedores, tech leads e solopreneurs que utilizam Modelos de Linguagem (LLMs) como **Anthropic Claude Code**, **Google Antigravity CLI**, **Cursor IDE**, **VS Code** e **Gemini**.
 
 Diferente de frameworks tradicionais que dependem de centenas de megabytes de dependências Python ou Node.js, o Nexus foi concebido sob o princípio da **homogeneidade e leveza em Go**:
 
@@ -156,7 +156,7 @@ Diferente de frameworks tradicionais que dependem de centenas de megabytes de de
 A árvore abaixo reflete a organização modular do repositório:
 
 ```text
-nexus-open/
+jambu-core-open/
 ├── 👥 agents/                       # Catálogo de Personas do Squad Especialista
 │   ├── lucy.md                    # Lucy: Tech Lead Sênior, Mentora Socrática & Arquiteta
 │   ├── backend.md                 # Go 1.22+, Java 21, Spring Boot 3, Redis & PostgreSQL
@@ -248,7 +248,7 @@ O framework fornece **10 agentes especialistas prontos para uso**. Cada copiloto
 <a id="mcp"></a>
 ## ⚡ 6. Catálogo do Servidor MCP Nativo (`nexus-mcp`)
 
-O **Nexus MCP Server** implementa o protocolo oficial da Anthropic (_Model Context Protocol_) fornecendo ferramentas seguras diretamente para os agentes:
+O **Jambu Core MCP Server** implementa o protocolo oficial da Anthropic (_Model Context Protocol_) fornecendo ferramentas seguras diretamente para os agentes:
 
 - 🛡️ `nexus_validar_dod`: Valida os critérios de aceite (_Definition of Done_) de tarefas antes de homologar código.
 - 🔍 `nexus_auditar_impacto`: Realiza análise de impacto e dependências cruzadas antes de refatorações críticas.
@@ -283,7 +283,7 @@ Preparamos uma trilha mastigada passo a passo para você dominar a plataforma em
 <a id="mobile"></a>
 ## 📱 8. Acesso Remoto pelo Celular (Custo Zero)
 
-Acesse o **Nexus Web Console** no smartphone quando estiver na rua ou viajando:
+Acesse o **Jambu Core Web Console** no smartphone quando estiver na rua ou viajando:
 
 1. **Instale o Tailscale no PC:** `curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up`
 2. **Abra no Celular:** Baixe o app Tailscale, ative a conexão e acesse `http://100.x.y.z:8090`.
@@ -298,8 +298,8 @@ Acesse o **Nexus Web Console** no smartphone quando estiver na rua ou viajando:
 
 ```bash
 # 1. Clonar o repositório:
-git clone https://github.com/luci-jr/nexus-open.git
-cd nexus-open
+git clone https://github.com/luci-jr/jambu-core-open.git
+cd jambu-core-open
 
 # Opção A — Executar Localmente (Nativo em Go, < 20MB de RAM, sem Docker):
 make build && make run-console

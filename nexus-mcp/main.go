@@ -1,6 +1,6 @@
-// Package main - Nexus MCP Server (Versão 3.0.0)
+// Package main - Jambu Core MCP Server (Versão 3.1.0)
 // Desenvolvido por Lucivaldo Junior em Belém do Pará.
-// Servidor nativo de alta performance para orquestrar o ecossistema Nexus via protocolo MCP.
+// Servidor nativo de alta performance para orquestrar o ecossistema Jambu Core via protocolo MCP.
 package main
 
 import (
@@ -38,13 +38,13 @@ func main() {
 	// 1. Mapeia os caminhos vitais do ecossistema no Linux (sem hardcode, direto na fonte)
 	paths, err := config.GetPaths()
 	if err != nil {
-		log.Fatalf("Égua, deu ruim na hora de resolver os caminhos do Nexus: %v", err)
+		log.Fatalf("Égua, deu ruim na hora de resolver os caminhos do Jambu Core: %v", err)
 	}
 
 	// 2. Inicializa o servidor MCP padronizado com suporte total a Tools, Resources e Prompts
 	s := server.NewMCPServer(
-		"nexus-mcp",
-		"3.0.0",
+		"jambu-core-mcp",
+		"3.1.0",
 		server.WithToolCapabilities(false),
 		server.WithResourceCapabilities(false, false),
 		server.WithPromptCapabilities(false),
@@ -79,7 +79,7 @@ func main() {
 		}
 		addr := fmt.Sprintf("0.0.0.0:%d", portNum)
 		// #nosec G706 -- porta estritamente validada e convertida para inteiro
-		log.Printf("Iniciando Nexus MCP Server em modo SSE na porta %d...", portNum)
+		log.Printf("Iniciando Jambu Core MCP Server em modo SSE na porta %d...", portNum)
 		sseServer := server.NewSSEServer(s)
 		if err := sseServer.Start(addr); err != nil {
 			log.Fatalf("Servidor SSE finalizado com erro: %v", err)

@@ -5,15 +5,15 @@ all: build
 build: build-console build-mcp
 
 build-console:
-	@echo "==> Compilando Nexus Web Console..."
+	@echo "==> Compilando Jambu Core Web Console..."
 	@cd nexus-console && go build -ldflags="-s -w" -o ../bin/nexus-console main.go
 
 build-mcp:
-	@echo "==> Compilando Nexus MCP Server..."
+	@echo "==> Compilando Jambu Core MCP Server..."
 	@cd nexus-mcp && go build -ldflags="-s -w" -o ../bin/nexus-mcp main.go
 
 run-console: build-console
-	@echo "==> Iniciando Nexus Web Console em http://localhost:8090"
+	@echo "==> Iniciando Jambu Core Web Console em http://localhost:8090"
 	@./bin/nexus-console
 
 test:

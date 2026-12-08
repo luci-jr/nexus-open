@@ -4,6 +4,8 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -118,5 +120,35 @@ func TestListaVaziaNaoAutorizaNinguem(t *testing.T) {
 	res, _ := b.Execute(context.Background(), Request{Sender: "5511999990000", Text: "/status"})
 	if res.OK {
 		t.Error("com a lista de números vazia ninguém deveria ser autorizado")
+	}
+}
+
+func TestNewBridgeLoadsFromDotEnv(t *testing.T) {
+	dir := t.TempDir()
+	envContent := "EVOLUTION_TOKEN=tok-dotenv\nEVOLUTION_URL=http://evo.local:4000/\nNEXUS_OWNER_WHATSAPP=559182687350\n"
+	if err := os.WriteFile(filepath.Join(dir, ".env"), []byte(envContent), 0600); err != nil {
+		t.Fatalf("erro ao criar .env de teste: %v", err)
+	}
+
+	t.Setenv("EVOLUTION_TOKEN", "")
+	t.Setenv("EVOLUTION_URL", "")
+	t.Setenv("NEXUS_OWNER_WHATSAPP", "")
+
+	b := NewBridge(dir)
+	if b.evolutionToken != "tok-dotenv" {
+		t.Errorf("esperava evolutionToken 'tok-dotenv', obteve %q", b.evolutionToken)
+	}
+	if b.evolutionURL != "http://evo.local:4000" {
+		t.Errorf("esperava evolutionURL 'http://evo.local:4000', obteve %q", b.evolutionURL)
+	}
+	if b.ownerNumber != "559182687350" || !b.allowedNumbers["559182687350"] {
+		t.Errorf("esperava ownerNumber '559182687350' autorizado, obteve %q", b.ownerNumber)
+	}
+
+	// Variável de ambiente tem prioridade sobre .env
+	t.Setenv("EVOLUTION_TOKEN", "tok-env")
+	b2 := NewBridge(dir)
+	if b2.evolutionToken != "tok-env" {
+		t.Errorf("esperava prioridade da env var 'tok-env', obteve %q", b2.evolutionToken)
 	}
 }
